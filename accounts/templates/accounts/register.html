@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SmartBank Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+        }
+
+        .register-card{
+
+            width:100%;
+            max-width:550px;
+
+            border:none;
+            border-radius:25px;
+
+            background:rgba(
+                255,
+                255,
+                255,
+                0.95
+            );
+
+            box-shadow:
+            0 15px 40px rgba(
+                0,
+                0,
+                0,
+                0.2
+            );
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card register-card">
+
+    <div class="card-body p-5">
+
+        <h1 class="text-center">
+            🏦
+        </h1>
+
+        <h2 class="text-center fw-bold">
+            Create SmartBank Account
+        </h2>
+
+        <p class="text-center text-muted mb-4">
+            Start your digital banking journey
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100">
+
+                Register
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <p class="text-center">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
